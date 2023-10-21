@@ -5,3 +5,7 @@ The ZScript code responsible for the management of the navmesh is custom, and I 
 The following topics describes the use of this mod.
 
 [The navigation mesh](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/wiki/The-navigation-mesh)
+
+[The navmesh generator application](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/wiki/The-navmesh-generator-application)
+
+[The ZScript module](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/wiki/The-ZScript-module)
