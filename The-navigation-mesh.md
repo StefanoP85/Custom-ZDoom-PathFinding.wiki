@@ -25,7 +25,7 @@ Now take a look at the following image: ZDoom allows you to create complex geome
 My C# application processes each sectors and the first thing it does, is to split these complex geometric structures into a list of elementary ones: each "part" is called a "PolygonGroup", that consists of only one external closed perimeter of lines and zero or more "holes" internally; the external perimeter of lines is sorted in counterclockwise order and the holes are sorted in clockwise order.
 The second step is simply the removal of the holes.
 The third step consists of a **triangulation by ear clipping** of the polygons, a fundamental step, because the navmesh needs convex polygons to work.
-The fourth step consists is basically the **Hertel-Mehlhorn algorithm**, that produces the final list of polygons.
+The fourth step is the **Hertel-Mehlhorn algorithm**, that produces the final list of polygons.
 Finally, the application builds the portals, using also doors and teleporters that monsters can use, and even 3D sectors.
 For example, this is the infamous E1M1 map of shareware Doom, after the third step: the portal lines are renderd in blue, the non-portal ones are rendered in red.
 
