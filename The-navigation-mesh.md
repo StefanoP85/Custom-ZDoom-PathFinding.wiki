@@ -18,7 +18,7 @@ First of all, all **polygons** must be simple and convex: that's needed for test
 Now, imagine an actor in polygon 1 and the target in polygon 4: all it need to reach its destination is to walk through the portals between sectors 1 and 2, then 2 and 3 and finally 3 and 4. The most important difference between my portal system and the similar navmesh tool by [Disasteroftheuniverse' path finding](https://github.com/disasteroftheuniverse/zdoom-pathfinding) is that my routes are centered on portals instead of the centroids of the sectors.
 
 ## How polygons are built
-Now take a look at the following image: ZDoom allows you to create complex geometric sectors, that may be composed of multiple parts, and even inner parts, which can contains further inner parts and so on; the sectors numbered 6 for example has a multiple depth of elementary "parts".
+Now take a look at the following image: ZDoom allows you to create complex geometric sectors, that may be composed of multiple parts, and even inner parts, which can contains further inner parts and so on; the sector with number 6 for example has a multiple depth of elementary "parts".
 
 [[https://github.com/StefanoP85/Custom-ZDoom-PathFinding/blob/main/WikiMedia/Map03.png|alt=Map03.png]]
 
