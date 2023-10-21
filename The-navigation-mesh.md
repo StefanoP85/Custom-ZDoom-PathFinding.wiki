@@ -37,3 +37,6 @@ The previous image shows the triangles produced after the **triangulation by ear
 
 ## Special lines
 In addition to the standard portals, the doors and teleporters are included as portals, provided they can be used by monsters and their triggers are repeatable. You can inspect the C# application to detect, which line specials are used as portals.
+
+## Cells partition space
+In addition to the list of **lines** and **polygons**, the navmesh contains also a **cells partition space**, that works like the BLOCKMAP of the ZDoom's BSP: each cell is always a square of 256 x 256 map units, and the cells are always located at coordinates that are multiples of 256, in order to boost the performance in ZScript.
