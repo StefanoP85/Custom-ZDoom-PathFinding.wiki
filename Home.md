@@ -9,3 +9,5 @@ The following topics describes the use of this mod.
 [The navmesh generator application](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/wiki/The-navmesh-generator-application)
 
 [The ZScript module](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/wiki/The-ZScript-module)
+
+[![Custom-ZDoom-PathFinding](https://img.youtube.com/vi/Qg_9Pd9ogrI/0.jpg)](https://www.youtube.com/watch?v=Qg_9Pd9ogrI "Custom ZDoom PathFinding")
