@@ -11,4 +11,5 @@ The following topics describes the use of this mod.
 [The ZScript module](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/wiki/The-ZScript-module)
 
 Example video.
+
 [![Custom-ZDoom-PathFinding](https://img.youtube.com/vi/Qg_9Pd9ogrI/0.jpg)](https://www.youtube.com/watch?v=Qg_9Pd9ogrI "Custom ZDoom PathFinding")
