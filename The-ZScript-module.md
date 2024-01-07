@@ -1,7 +1,7 @@
 # The ZScript module
 This is where the fun part resides, and the navmesh is actually used.
 The navmesh files are stored in a specific directory in the mod, with the name **navmeshes**; I chose this name because it mimics other fundamental directories in ZDoom mods, like **maps**. Each navmesh file must be named exactly like the map being used and with the .TXT extension.
-The ZScript module parses the appropriate file for the current map being loaded, and also allocates some space, in order to reduce the stress on the garbage collector: this space is used later by the **A* algorithm**.
+The ZScript module parses the appropriate file for the current map being loaded, and also allocates some space, in order to reduce the stress on the garbage collector: this space is used later by the A* algorithm.
 
 ## The data classes
 The classes that represents data are descendants of the abstract class TCustomNavMesh, that does nothing but providing a common ancestor.
@@ -34,7 +34,7 @@ This class contains a very simple lexer for the navmesh files, that at this poin
 One navmesh file must start with the `# ZDOOMNAVMESH` comment, like the IQE models must have the `# Inter-Quake Export` comment at their start.
 The # character introduces a comment until the end of the line.
 The L character defines a line: the syntax is `l x1 y1 x2 y2 portal linedef flags`, where the first four numbers are the coordinates of the two limiting vertices, then the **portal** is the index of the connected polygon or -1 if the line is not a portal, the **linedef** is the index of the LINEDEF being referenced or -1, and the flags are used for future behaviors, for example doors have Flags = 1.
-The P character defines a polygon: the syntax is `l floor ceiling first_line count_lines sector flags`, where the first two numbers are the heights of floor and ceiling respectively, **first_line** is the index of the first **line**, **count_lines** is the number of **lines**, the **sector** is the index of the SECTOR being referenced and the flags are used for future behaviors; 3D sectors have Flags = 1 and swimmable sectors have Flags = 3.
+The P character defines a polygon: the syntax is `p floor ceiling first_line count_lines sector flags`, where the first two numbers are the heights of floor and ceiling respectively, **first_line** is the index of the first **line**, **count_lines** is the number of **lines**, the **sector** is the index of the SECTOR being referenced and the flags are used for future behaviors; 3D sectors have Flags = 1 and swimmable sectors have Flags = 3.
 The O character specifies the cells space partitioning origins and size: the syntax is `o offset_x offset_y num_x num_y`, where **offset_x** and **offset_y** define the origins of coordinates and **num_x** and **num_y** define the number of cells in the two coordinates.
 The C character specifies a cell: the syntax is `c cell polygon1 polygon2 polygon3...`, where **cell** is the index of the cell being specified followed by the index of polygons that have points contained in that cell.
 For performance reasons, the cells are stored in two arrays: a positional array and the effective array.
