@@ -16,3 +16,5 @@ The teleporters are also considered portals, same as before, only if they can be
 
 ## Map viewer
 The application has a built-in map viewer, that can shows the NavMesh lines in addition to the map itself.
+
+![](WikiMedia/MapView0.png)
