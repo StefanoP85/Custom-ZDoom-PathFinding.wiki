@@ -17,5 +17,9 @@ The teleporters are also considered portals, same as before, only if they can be
 ## Map viewer
 The application has a built-in map viewer, that can shows the NavMesh lines in addition to the map itself.
 In the map viewer, press the ARROW KEYS to move slowly and SHIFT + ARROW KEYS to move faster. The HOME key centers the view on the (0,0) point.
+The WHITE lines are blocking, the GRAY lines are passable by monsters.
+The BLUE lines are portals in the NavMesh, the RED lines are NavMesh boundaries (no portals).
 
 ![MapViewer 1](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/blob/main/WikiMedia/MapView0.png)
+
+![MapViewer 2](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/blob/main/WikiMedia/MapView1.png)
