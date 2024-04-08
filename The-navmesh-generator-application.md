@@ -15,7 +15,7 @@ The doors are considered portals, if they can be operated by monsters and are re
 The teleporters are also considered portals, same as before, only if they can be operated by monsters and are repeatable; the actions specials considered valid teleporters are contained in the function `TNavMesh::CheckLinedefTeleporter‎`.
 
 ## Map viewer
-The application has a built-in map viewer, that can shows the NavMesh lines in addition to the map itself.
+The application has a built-in map viewer, that shows the NavMesh lines in addition to the map itself.
 In the map viewer, press the ARROW KEYS to move slowly and SHIFT + ARROW KEYS to move faster. The HOME key centers the view on the (0,0) point.
 The WHITE lines are blocking, the GRAY lines are passable by monsters.
 The BLUE lines are portals in the NavMesh, the RED lines are NavMesh boundaries (no portals).
