@@ -61,12 +61,26 @@ This optimization might fail, if the time is frozen and an actor effectively mov
 This class is as simple as possible: all it does is to load the navmesh from the lump. It must be referenced in MAPINFO, to work properly.
 
 ```
+// Level handler, that instantiates the NavMesh.
 class TNavMeshHandler : EventHandler
 {
 	TNavMesh NavMesh;
 	override void WorldLoaded(WorldEvent E)
 	{
-		NavMesh = TNavMesh.Create(Level.MapName);
+		NavMesh = TNavMesh.Create();
+		TNavMeshReader NavMeshReader = TNavMeshReader.Create();
+		if (!NavMeshReader.Read(Level.MapName, NavMesh))
+		{
+			TNavMeshBuilder NavMeshBuilder = TNavMeshBuilder.Create();
+			NavMeshBuilder.Build(NavMesh, 64, 32);
+			TNavMeshBuilderWorker NavMeshBuilderWorker = New('TNavMeshBuilderWorker');
+			NavMeshBuilderWorker.Link(NavMeshBuilder);
+		}
+	}
+	override void WorldUnloaded(WorldEvent E)
+	{
+		NavMesh.Destroy();
+		NavMesh = null;
 	}
 }
 ```
