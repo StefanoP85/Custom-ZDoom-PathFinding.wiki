@@ -29,6 +29,8 @@ The first operation done on the game sectors is the "splitting" of closed region
 
 The problem is hard: I found some heuristics, to solve it in a reasonable way, but it could potentially fail, in very complex occurrences. I developed a VBA macro in Excel, to test these heuristics, and I share them too.
 
+![Paper idea](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/blob/main/WikiMedia/Idea.jpg)
+
 ![Excel example 1](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/blob/main/WikiMedia/IMG0.png)
 
 ![Excel example 1](https://github.com/StefanoP85/Custom-ZDoom-PathFinding/blob/main/WikiMedia/IMG1.png)
