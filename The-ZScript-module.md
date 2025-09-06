@@ -8,7 +8,7 @@ The classes that represents data are descendants of the abstract class TCustomNa
 For example, each line is represented by an instance of this class; each line requires 16 bytes; the MapLinedef field references the LINEDEF in the map, and can be used appropriately.
 
 ```
-class TNavLine : TCustomNavMesh
+class TNavMeshLine : TCustomNavMesh
 {
 	short X1, Y1, X2, Y2;
 	int Portal;
@@ -20,7 +20,7 @@ class TNavLine : TCustomNavMesh
 The polygons also contain references to the SECTOR, and may be stacked if 3D sectors are present: so each polygon contains information about the floor and ceiling heights.
 
 ```
-class TNavPolygon : TCustomNavMesh
+class TNavMeshPolygon : TCustomNavMesh
 {
 	short HeightFloor, HeightCeiling;
 	int LineFirst, LineCount;
@@ -38,6 +38,12 @@ The P character defines a polygon: the syntax is `p floor ceiling first_line cou
 The O character specifies the cells space partitioning origins and size: the syntax is `o offset_x offset_y num_x num_y`, where **offset_x** and **offset_y** define the origins of coordinates and **num_x** and **num_y** define the number of cells in the two coordinates.
 The C character specifies a cell: the syntax is `c cell polygon1 polygon2 polygon3...`, where **cell** is the index of the cell being specified followed by the index of polygons that have points contained in that cell.
 For performance reasons, the cells are stored in two arrays: a positional array and the effective array.
+
+## The TNavMeshBuilder class
+This class builds a navigation mesh from the geometry of the map. It performs three steps:
+1. PreProcessMapData(): builds some caches, improving the performances of the algorithms.
+2. ProcessSector(int SectorNumber): builds the mesh from the specified SECTOR; it's called from a TNavMeshBuilderWorker, an instance of a Thinker, that runs every tick for up to 10 milliseconds; this avoids delays in the loading of the map; each time a SECTOR is processed, the mesh data is added to the navigation mesh, using "FAT-like" arrays structures and the "Per-sector polygons chain", in order to be efficient, and allow partial usage of the A* algorithm.
+3. ProcessCells(): builds the cells space partitioning system and deleted the "Per-sector polygons chain"; the cells space partitioning system is faster and more space efficient.
 
 ## The TNavMesh class
 This class contains all the data read from the navmesh file and also some functions, that enable the agents to use the path finding algorythm.
